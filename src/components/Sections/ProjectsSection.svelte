@@ -362,16 +362,6 @@
     }
     media.addEventListener("change", listener)
 
-    // Preload all project images
-    projects.forEach((project) => {
-      if (project.images) {
-        project.images.forEach((src) => {
-          const img = new Image()
-          img.src = src
-        })
-      }
-    })
-
     if (!containerRef) return
     const ctx = gsap.context(() => {
 
@@ -605,6 +595,8 @@
               <img
                 src={project.images[0]}
                 alt={project.name}
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover opacity-100 dark:opacity-30 dark:group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-out"
               />
             {:else}
